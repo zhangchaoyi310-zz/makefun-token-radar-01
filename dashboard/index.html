@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — which pre-token protocols are worth the most?</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Token Launch Radar</h1>
+    <p class="lede">Every protocol in the sealed DefiLlama snapshot that has <strong>no token yet</strong>, ranked by what that
+    token would plausibly be worth at launch — with a concrete farm plan for each one.</p>
+    <p class="meta" id="snapmeta"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="model card">
+    <h2>How the model works <span class="pill" id="modelver"></span></h2>
+    <p class="formula">implied value = TVL &times; <b>comparables multiple</b> &times; <b>momentum</b> &times; <b>maturity</b></p>
+    <div class="factors">
+      <div class="factor">
+        <h3>1 · Comparables multiple</h3>
+        <p>For each category, the protocols that already trade a token give real market cap / TVL ratios.
+        The category's multiple is the <em>median</em> of those ratios (3+ traded comparables needed, else the
+        global median applies), clamped to [0.03, 2.5]. No house constant: the market's own pricing of
+        comparable protocols is the evidence.</p>
+      </div>
+      <div class="factor">
+        <h3>2 · Momentum</h3>
+        <p>The snapshot's 7-day TVL change, in per cent, clamped to [&minus;60%, +120%] and halved into a
+        multiplier between 0.70 and 1.60. A hot week lifts a value; it cannot invent one.</p>
+      </div>
+      <div class="factor">
+        <h3>3 · Maturity</h3>
+        <p>0.6 on day one, rising linearly to 1.0 at three years of tracked history. Protocols that have
+        survived get valued like it; a listing date the snapshot lacks counts as one year.</p>
+      </div>
+    </div>
+    <p class="note" id="modelnote"></p>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="card" id="boardcard">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+      <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+      <select id="sort" aria-label="Sort">
+        <option value="implied">Sort: implied value</option>
+        <option value="tvl">Sort: TVL</option>
+        <option value="change">Sort: 7d change</option>
+        <option value="age">Sort: age</option>
+        <option value="ratio">Sort: implied / TVL</option>
+      </select>
+      <label class="chk"><input id="watchonly" type="checkbox"> Watchlist only</label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tablewrap">
+      <table id="board">
+        <thead><tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d %</th><th class="num">Implied value</th>
+          <th class="num">Impl / TVL</th><th class="num">Age</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card detail" id="detail" hidden></section>
+
+  <section class="card">
+    <h2>The evidence: what traded protocols actually fetch</h2>
+    <p class="note">Median market cap / TVL by category, computed from the snapshot's own traded protocols.
+    A category with fewer than 3 traded comparables falls back to the global median.</p>
+    <div class="tablewrap"><table id="comps">
+      <thead><tr><th>Category</th><th class="num">Traded comparables</th><th class="num">Median mcap / TVL</th><th>Used as</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <h3 class="sub">Largest traded protocols in the snapshot (context, not ranked)</h3>
+    <div class="tablewrap"><table id="live">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">mcap / TVL</th><th class="num">7d %</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <footer>
+    <p id="foot"></p>
+    <p>Farm plans are research notes derived from each protocol's own record, not financial advice.
+    The board is computed offline from the sealed snapshot; the same input always produces the same board.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
